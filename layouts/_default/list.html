@@ -1,0 +1,15 @@
+{{ define "main" }}
+    <h1 id="{{ .Title | urlize }}">{{ .Title | markdownify }}</h1>
+
+    {{ .Content }}
+
+    <div class="post-list">
+    {{ range .Pages }}
+        {{ .Render "li" }}
+    {{ end }}
+    </div>
+{{ end }}
+
+{{ define "aside" }}
+    {{ if .Params.description }}<p>{{ .Params.description }}</p>{{ end }}
+{{ end }}

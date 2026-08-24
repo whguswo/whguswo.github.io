@@ -1,0 +1,56 @@
+baseURL = "http://localhost:1313/"
+title = "whguswo"
+theme = "risotto"
+
+locale = "ko-KR"
+defaultContentLanguage = "ko"
+
+sectionPagesMenu = "main"
+
+[pagination]
+pagerSize = 10
+
+
+[params]
+
+[params.theme]
+palette = "tokyo-night-dark"
+
+
+[params.about]
+title = "whguswo"
+description = "CTF · Web Security"
+logo_image = "/images/profile.gif"
+
+
+[[params.socialLinks]]
+icon = "fa-brands fa-github"
+title = "GitHub"
+url = "https://github.com/whguswo"
+
+
+[menu]
+
+[[menu.main]]
+identifier = "about"
+name = "About"
+url = "/about/"
+weight = 10
+
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+series = "series"
+
+
+[markup]
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = false
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'

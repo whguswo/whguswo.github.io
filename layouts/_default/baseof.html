@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{- site.Language.Lang -}}">
+
+    <head>
+        {{- partial "head.html" . -}}
+    </head>
+
+    <body>
+        <div class="page">
+    
+            <aside class="page__left-sidebar">
+                <div class="sidebar__sticky">
+                    {{- partial "about.html" . -}}
+                </div>
+            </aside>
+    
+            <main class="page__main">
+    
+                <header class="page__header">
+                    {{- partial "header.html" . -}}
+                </header>
+    
+                <section class="page__body">
+                    {{- block "main" . }}{{- end }}
+                </section>
+    
+                <footer class="page__footer">
+                    {{- partial "footer.html" . -}}
+                </footer>
+    
+            </main>
+    
+            <aside class="page__right-sidebar">
+                <div class="toc__sticky">
+                    {{- block "aside" . }}{{- end }}
+                </div>
+            </aside>
+    
+        </div>
+    </body>
+
+</html>

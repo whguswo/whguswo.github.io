@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ .Content }}
+<h2>Recent Posts</h2>
+<div class="post-list">
+    {{ range first 3 (where site.RegularPages "Section" "posts") }}
+    {{ .Render "li" }}
+    {{ end }}
+</div>
+<p><a href="{{ " posts/" | relURL }}">All posts</a></p>
+{{ end }}

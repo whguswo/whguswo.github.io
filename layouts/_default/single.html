@@ -1,0 +1,39 @@
+{{ define "main" }}
+<header class="content__header">
+    <h1>{{ .Title | markdownify }}</h1>
+    {{ if eq .Section "posts" }}
+    <p class="content__meta">
+        {{ with .Date }}
+        <time datetime="{{ .Format " 2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
+        {{ end }}
+        {{ with .GetTerms "categories" }}
+        {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        {{ end }}
+        {{ with .GetTerms "tags" }}
+        {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        {{ end }}
+    </p>
+    {{ end }}
+</header>
+<div class="content__body">
+    {{ if and (.Params.toc) (.TableOfContents) }}
+    <details class="toc-mobile">
+        <summary>Index</summary>
+        {{ .TableOfContents }}
+    </details>
+    {{ end }}
+    {{ .Content }}
+</div>
+<footer class="content__footer"></footer>
+{{ end }}
+
+{{define "aside" }}
+{{ if .Params.description }}<p>{{ .Params.description }}</p>{{ end }}
+
+{{ if and (.Params.toc) (.TableOfContents) }}
+<div class="toc">
+    <div class="toc__title">Contents</div>
+    {{ .TableOfContents }}
+</div>
+{{ end }}
+{{ end }}

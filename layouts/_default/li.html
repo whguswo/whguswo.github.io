@@ -1,0 +1,14 @@
+<article class="post-item">
+    <header class="post-item__header">
+        <a class="post-item__title" href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+        {{ with .Date }}
+        <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
+        {{ end }}
+    </header>
+    <p class="post-item__meta">
+        <span>{{ .ReadingTime }} min read</span>
+        {{ range first 1 (.GetTerms "categories") }}
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{ end }}
+    </p>
+</article>
