@@ -20,7 +20,6 @@ Web Dev & Hacking
 ## Achievement
 
 **Hacking**
-
 - 2nd, WACON 2022
 - Finalist, CCE 2023
 - Finalist, WACON 2023
@@ -29,7 +28,6 @@ Web Dev & Hacking
 - 3rd, LINE CTF 2025 Quals (Team: Odin)
 
 **Dev**
-
 - Finalist, Junction Asia 2023
 
 ## Authored CTF

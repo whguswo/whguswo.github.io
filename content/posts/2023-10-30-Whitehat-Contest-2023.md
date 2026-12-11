@@ -4,6 +4,7 @@ date = 2023-10-30T00:00:00+09:00
 toc = true
 categories = ["CTF"]
 tags = ["Web"]
+post_lang = "en"
 +++
 
 ## Information 
