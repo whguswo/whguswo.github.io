@@ -1,4 +1,5 @@
-<title>{{ with .Title }}{{ . }} &ndash; {{end}}{{ .Site.Title }}</title>
+{{ $pageTitle := cond .IsHome .Site.Title (printf "%s \u2013 %s" .Title .Site.Title) }}
+<title>{{ $pageTitle }}</title>
 {{ with .Site.Params.about }}<meta name="description" content="{{ .description }}">{{ end }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8"/>
@@ -26,12 +27,17 @@
 {{ $p := . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $p.RelPermalink }}" integrity="{{ $p.Data.Integrity }}">
 {{ end }}
+{{ with resources.Get "css/chroma.css" }}
+{{ $ch := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $ch.RelPermalink }}" integrity="{{ $ch.Data.Integrity }}">
+{{ end }}
 {{ $custom := resources.Get "css/custom.css" }}
 {{ with $custom }}
 {{ $c := . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $c.RelPermalink }}" integrity="{{ $c.Data.Integrity }}">
 {{ end }}
 <!-- favicon -->
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 {{ if os.FileExists "static/favicon.ico" }}<link rel="icon" href="{{ "favicon.ico" | absURL }}">{{ end }}
 {{ if os.FileExists "static/favicon-32x32.png" }}<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | absURL }}">{{ end }}
 {{ if os.FileExists "static/favicon-16x16.png" }}<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | absURL }}">{{ end }}
@@ -41,15 +47,13 @@
 {{ with .OutputFormats.Get "rss" -}}
   {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
 {{ end }}
-<!-- OG meta properties -->
-<meta property="og:title" content="{{ with .Title }}{{ . }} &ndash; {{end}}{{ .Site.Title }}" />
-<meta property="og:url" content="{{ .Page.Permalink }}" />
-{{ if isset .Params "description" }}
-  <meta property="og:description" content="{{ with .Params.description }}{{ . }} &ndash; {{end}}"/> 
-{{ else }}
-  {{ with .Site.Params.about }}
-    <meta property="og:description" content="{{ .description }}"/> 
-  {{ end }}
+<!-- 글 번역본 alternate -->
+{{ range partial "post-pair.html" . }}<link rel="alternate" hreflang="{{ partial "post-lang.html" . }}" href="{{ .Permalink }}">
 {{ end }}
+<!-- OG meta properties -->
+<meta property="og:title" content="{{ $pageTitle }}" />
+<meta property="og:url" content="{{ .Page.Permalink }}" />
+{{ $desc := .Params.description | default (.Site.Params.about.description | default "") }}
+{{ with $desc }}<meta property="og:description" content="{{ . }}" />{{ end }}
 {{ with .Site.Language.Locale}}<meta property="og:locale" content="{{ . }}" />{{ end }}
 {{ with .Site.Params.about }}<meta property="og:image" content="{{ with .logo_image }}{{ . | absURL }}{{ end }}" />{{ end }}

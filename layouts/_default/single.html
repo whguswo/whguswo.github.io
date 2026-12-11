@@ -3,6 +3,7 @@
     <h1>{{ .Title | markdownify }}</h1>
     {{ if eq .Section "posts" }}
     <p class="content__meta">
+        {{ partial "lang-toggle.html" . }}
         {{ with .Date }}
         <time datetime="{{ .Format " 2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
         {{ end }}
@@ -24,7 +25,19 @@
     {{ end }}
     {{ .Content }}
 </div>
-<footer class="content__footer"></footer>
+<footer class="content__footer">
+    {{ if eq .Section "posts" }}
+    <nav class="post-nav" aria-label="Post navigation">
+        {{ range partial "post-nav.html" . }}
+        <a class="post-nav__item post-nav__item--{{ .dir }}" href="{{ .page.RelPermalink }}" rel="{{ if eq .dir "newer" }}next{{ else }}prev{{ end }}">
+            <span class="post-nav__label">{{ if eq .dir "newer" }}Next →{{ else }}← Prev{{ end }}</span>
+            <span class="post-nav__title">{{ .page.Title | markdownify }}</span>
+        </a>
+        {{ end }}
+    </nav>
+    <p class="post-nav__back"><a href="{{ "posts/" | relURL }}">← All posts</a></p>
+    {{ end }}
+</footer>
 {{ end }}
 
 {{define "aside" }}

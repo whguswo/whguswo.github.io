@@ -4,7 +4,7 @@
     {{ .Content }}
 
     <div class="post-list">
-    {{ range .Pages }}
+    {{ range partial "post-dedupe.html" .Pages }}
         {{ .Render "li" }}
     {{ end }}
     </div>

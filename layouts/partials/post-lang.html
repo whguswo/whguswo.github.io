@@ -1,0 +1,2 @@
+{{/* 글의 언어 코드. front matter post_lang, 없으면 params.defaultPostLang */}}
+{{- return (.Params.post_lang | default site.Params.defaultPostLang | default "ko") -}}

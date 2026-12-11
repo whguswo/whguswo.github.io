@@ -13,6 +13,9 @@ pagerSize = 10
 
 [params]
 
+# 글 단위 언어. post_lang 이 없는 글은 이 값으로 취급. 번역 쌍(pair)은 목록에서 이 언어 쪽을 대표로 표시
+defaultPostLang = "ko"
+
 [params.theme]
 palette = "tokyo-night-dark"
 
@@ -34,7 +37,7 @@ url = "https://github.com/whguswo"
 [[menu.main]]
 identifier = "about"
 name = "About"
-url = "/about/"
+pageRef = "/about"
 weight = 10
 
 
@@ -45,6 +48,10 @@ series = "series"
 
 
 [markup]
+
+[markup.highlight]
+# 인라인 style 대신 class 로 출력 -> assets/css/chroma.css (tokyonight-night) 로 색 통제
+noClasses = false
 
 [markup.tableOfContents]
 startLevel = 2

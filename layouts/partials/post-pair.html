@@ -1,0 +1,9 @@
+{{/* 같은 front matter `pair` 값을 가진 다른 언어 글 (자기 자신 제외) */}}
+{{- $out := slice -}}
+{{- with .Params.pair -}}
+  {{- $k := . -}}
+  {{- range where site.RegularPages "Params.pair" $k -}}
+    {{- if ne .RelPermalink $.RelPermalink }}{{ $out = $out | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

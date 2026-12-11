@@ -1,0 +1,17 @@
+{{/*
+  번역 쌍은 목록에서 한 번만 표시 (defaultPostLang 쪽이 대표).
+  쌍 중 기본 언어 글이 없으면 그대로 남긴다. 입력: 페이지 slice
+*/}}
+{{- $def := site.Params.defaultPostLang | default "ko" -}}
+{{- $out := slice -}}
+{{- range . -}}
+  {{- $pairs := partial "post-pair.html" . -}}
+  {{- $keep := or (eq (len $pairs) 0) (eq (partial "post-lang.html" .) $def) -}}
+  {{- if not $keep -}}
+    {{- $hasDef := false -}}
+    {{- range $pairs }}{{ if eq (partial "post-lang.html" .) $def }}{{ $hasDef = true }}{{ end }}{{ end -}}
+    {{- $keep = not $hasDef -}}
+  {{- end -}}
+  {{- if $keep }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

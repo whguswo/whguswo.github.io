@@ -1,11 +1,16 @@
-<article class="post-item">
+{{/* 대표 글(.) + 번역 쌍을 한 항목으로. 선호 언어는 JS가 고르고, JS 없으면 대표 글 */}}
+{{- $variants := (slice .) | append (partial "post-pair.html" .) -}}
+<article class="post-item" data-langs="{{ range $i, $v := $variants }}{{ if $i }},{{ end }}{{ partial "post-lang.html" $v }}{{ end }}">
     <header class="post-item__header">
-        <a class="post-item__title" href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+        {{- range $i, $v := $variants }}
+        <a class="post-item__title" href="{{ $v.Permalink }}" lang="{{ partial "post-lang.html" $v }}" data-l="{{ partial "post-lang.html" $v }}"{{ if $i }} hidden{{ end }}>{{ $v.Title | markdownify }}</a>
+        {{- end }}
         {{ with .Date }}
         <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
         {{ end }}
     </header>
     <p class="post-item__meta">
+        {{- range $variants }}{{ $l := partial "post-lang.html" . }}<a class="lang-badge" href="{{ .RelPermalink }}" data-badge="{{ $l }}" hreflang="{{ $l }}">{{ upper $l }}</a>{{ end }}
         <span>{{ .ReadingTime }} min read</span>
         {{ range first 1 (.GetTerms "categories") }}
         <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>

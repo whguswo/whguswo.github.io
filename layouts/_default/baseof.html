@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{- site.Language.Lang -}}">
+<html lang="{{- if eq .Section "posts" }}{{ partial "post-lang.html" . }}{{ else }}{{ site.Language.Lang }}{{ end -}}">
 
     <head>
         {{- partial "head.html" . -}}
@@ -37,6 +37,8 @@
             </aside>
     
         </div>
+        <script src="{{ "js/post-lang.js" | relURL }}" defer></script>
+        <script src="{{ "js/post-ui.js" | relURL }}" defer></script>
     </body>
 
 </html>

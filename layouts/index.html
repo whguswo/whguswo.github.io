@@ -2,7 +2,7 @@
 {{ .Content }}
 <h2>Recent Posts</h2>
 <div class="post-list">
-    {{ range first 3 (where site.RegularPages "Section" "posts") }}
+    {{ range first 3 (partial "post-dedupe.html" (where site.RegularPages "Section" "posts")) }}
     {{ .Render "li" }}
     {{ end }}
 </div>

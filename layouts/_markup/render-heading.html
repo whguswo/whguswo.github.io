@@ -1,0 +1,2 @@
+{{/* 헤딩에 앵커 링크(#) 추가: 특정 절 공유용 */}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Link to this section">#</a></h{{ .Level }}>

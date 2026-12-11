@@ -1,0 +1,9 @@
+{{/* 글 상세 언어 전환. 번역 쌍이 있으면 상대 언어 글로 이동, 없으면 자기 언어 배지만 */}}
+{{- $self := partial "post-lang.html" . -}}
+<span class="lang-toggle" role="group" aria-label="Language">
+  <span class="lang-badge active" lang="{{ $self }}" aria-current="true">{{ upper $self }}</span>
+  {{- range partial "post-pair.html" . }}
+  {{- $l := partial "post-lang.html" . -}}
+  <a class="lang-badge" href="{{ .RelPermalink }}" hreflang="{{ $l }}" lang="{{ $l }}" data-set-lang="{{ $l }}" title="{{ .Title }}">{{ upper $l }}</a>
+  {{- end }}
+</span>

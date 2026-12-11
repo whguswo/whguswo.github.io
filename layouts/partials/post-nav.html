@@ -1,0 +1,26 @@
+{{/*
+  이전/다음 글. 번역 쌍은 한 글로 취급하고, 링크는 현재 글과 같은 언어 버전이 있으면 그쪽으로.
+  "newer" = 더 최신 글, "older" = 더 오래된 글
+*/}}
+{{- $all := partial "post-dedupe.html" (where site.RegularPages "Section" "posts") -}}
+{{- $cur := . -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $all -}}
+  {{- if eq $p.RelPermalink $cur.RelPermalink }}{{ $idx = $i }}{{ end -}}
+  {{- range partial "post-pair.html" $p }}{{ if eq .RelPermalink $cur.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $lang := partial "post-lang.html" $cur -}}
+{{- $pick := slice -}}
+{{- if ge $idx 0 -}}
+  {{- $newer := cond (gt $idx 0) (index $all (sub $idx 1)) nil -}}
+  {{- $older := cond (lt $idx (sub (len $all) 1)) (index $all (add $idx 1)) nil -}}
+  {{- range (slice (dict "dir" "newer" "p" $newer) (dict "dir" "older" "p" $older)) -}}
+    {{- $dir := .dir -}}
+    {{- with .p -}}
+      {{- $target := . -}}
+      {{- range partial "post-pair.html" . }}{{ if eq (partial "post-lang.html" .) $lang }}{{ $target = . }}{{ end }}{{ end -}}
+      {{- $pick = $pick | append (dict "dir" $dir "page" $target) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pick -}}
