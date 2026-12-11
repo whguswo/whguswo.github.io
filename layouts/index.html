@@ -1,10 +1,13 @@
 {{ define "main" }}
 {{ .Content }}
-<h2>Recent Posts</h2>
+{{/* 대표 글은 front matter featured = true 로 지정. 하나도 없으면 최신 글로 대체 */}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $featured := where $posts "Params.featured" true -}}
+<h2>{{ if $featured }}Featured Posts{{ else }}Recent Posts{{ end }}</h2>
 <div class="post-list">
-    {{ range first 3 (partial "post-dedupe.html" (where site.RegularPages "Section" "posts")) }}
+    {{ range first 3 (partial "post-dedupe.html" (cond (gt (len $featured) 0) $featured $posts)) }}
     {{ .Render "li" }}
     {{ end }}
 </div>
-<p><a href="{{ "posts/" | relURL }}">All posts</a></p>
+<p><a href="{{ "posts/" | relURL }}">All posts →</a></p>
 {{ end }}

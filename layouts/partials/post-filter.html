@@ -1,0 +1,16 @@
+{{/* 글 목록 상단: 검색창 + 카테고리/태그 칩. 현재 term 페이지면 해당 칩 강조 */}}
+{{- $cur := . -}}
+<div class="post-filter">
+    <input class="post-filter__search" type="search" id="post-search" placeholder="Search posts" aria-label="Search posts" autocomplete="off">
+    {{ range $tax := slice "categories" "tags" }}
+    {{ with index site.Taxonomies $tax }}
+    <div class="post-filter__row" role="group" aria-label="{{ $tax }}">
+        <span class="post-filter__label">{{ $tax }}</span>
+        {{ range .Alphabetical }}
+        <a class="chip{{ if eq $cur.RelPermalink .Page.RelPermalink }} active{{ end }}" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span class="chip__n">{{ .Count }}</span></a>
+        {{ end }}
+    </div>
+    {{ end }}
+    {{ end }}
+</div>
+<p class="post-empty" id="post-empty" hidden>No matching posts.</p>

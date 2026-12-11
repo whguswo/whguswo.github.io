@@ -1,4 +1,4 @@
-{{/* 글 상세 언어 전환. 번역 쌍이 있으면 상대 언어 글로 이동, 없으면 자기 언어 배지만 */}}
+{{/* 글 상세 언어 표시. 번역 쌍이 있으면 상대 언어로 이동하는 링크도 함께, 없으면 자기 언어 배지만 */}}
 {{- $self := partial "post-lang.html" . -}}
 <span class="lang-toggle" role="group" aria-label="Language">
   <span class="lang-badge active" lang="{{ $self }}" aria-current="true">{{ upper $self }}</span>

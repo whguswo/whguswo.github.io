@@ -1,13 +1,23 @@
 {{ define "main" }}
-    <h1 id="{{ .Title | urlize }}">{{ .Title | markdownify }}</h1>
+    <h1 id="{{ .Title | urlize }}">{{ if eq .Kind "term" }}<span class="term-kind">{{ .Data.Plural }} /</span> {{ end }}{{ .Title | markdownify }}</h1>
 
     {{ .Content }}
 
-    <div class="post-list">
-    {{ range partial "post-dedupe.html" .Pages }}
-        {{ .Render "li" }}
+    {{ if or (eq .Section "posts") (eq .Kind "term") }}
+        {{ partial "post-filter.html" . }}
+        <div class="post-list" id="post-list">
+        {{ range partial "post-dedupe.html" .Pages }}
+            {{ .Render "li" }}
+        {{ end }}
+        </div>
+        {{ if eq .Kind "term" }}<p><a href="{{ "posts/" | relURL }}">← All posts</a></p>{{ end }}
+    {{ else }}
+        <div class="post-list">
+        {{ range .Pages }}
+            <article class="post-item"><a class="post-item__title" href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></article>
+        {{ end }}
+        </div>
     {{ end }}
-    </div>
 {{ end }}
 
 {{ define "aside" }}

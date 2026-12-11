@@ -1,17 +1,18 @@
 {{ define "main" }}
+{{ if eq .Section "posts" }}<div class="read-progress" id="read-progress" aria-hidden="true"></div>{{ end }}
 <header class="content__header">
     <h1>{{ .Title | markdownify }}</h1>
     {{ if eq .Section "posts" }}
     <p class="content__meta">
         {{ partial "lang-toggle.html" . }}
         {{ with .Date }}
-        <time datetime="{{ .Format " 2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
+        <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
         {{ end }}
         {{ with .GetTerms "categories" }}
         {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
         {{ end }}
         {{ with .GetTerms "tags" }}
-        {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        {{ range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
         {{ end }}
     </p>
     {{ end }}
@@ -35,7 +36,7 @@
         </a>
         {{ end }}
     </nav>
-    <p class="post-nav__back"><a href="{{ "posts/" | relURL }}">← All posts</a></p>
+    <p class="post-nav__back"><a href="{{ "posts/" | relURL }}">← All posts</a> · <a href="#" class="to-top" id="to-top">↑ Top</a></p>
     {{ end }}
 </footer>
 {{ end }}

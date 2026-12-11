@@ -27,7 +27,7 @@ logo_image = "/images/profile.gif"
 
 
 [[params.socialLinks]]
-icon = "fa-brands fa-github"
+icon = "github"
 title = "GitHub"
 url = "https://github.com/whguswo"
 
@@ -44,7 +44,6 @@ weight = 10
 [taxonomies]
 category = "categories"
 tag = "tags"
-series = "series"
 
 
 [markup]

@@ -11,7 +11,10 @@
 <ul class="aside__social-links">
     {{ range $item := .Site.Params.socialLinks }}
     <li>
-        <a href="{{ $item.url }}" rel="me" aria-label="{{ $item.title }}" title="{{ $item.title }}"><i class="{{ $item.icon }}" aria-hidden="true"></i></a>&nbsp;
+        <a href="{{ $item.url }}" rel="me" aria-label="{{ $item.title }}" title="{{ $item.title }}">{{ partial "social-icon.html" $item.icon }}</a>
     </li>
+    {{ end }}
+    {{ with site.Home.OutputFormats.Get "rss" }}
+    <li><a href="{{ .RelPermalink }}" aria-label="RSS" title="RSS">{{ partial "social-icon.html" "rss" }}</a></li>
     {{ end }}
 </ul>

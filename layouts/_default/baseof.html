@@ -37,8 +37,10 @@
             </aside>
     
         </div>
-        <script src="{{ "js/post-lang.js" | relURL }}" defer></script>
-        <script src="{{ "js/post-ui.js" | relURL }}" defer></script>
+        {{/* 파일명에 해시를 붙여 JS 수정이 브라우저 캐시에 막히지 않게 함 */}}
+        {{ range slice "post-lang" "post-ui" "post-search" }}
+        {{ with resources.Get (printf "js/%s.js" .) }}{{ with . | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}{{ end }}
+        {{ end }}
     </body>
 
 </html>

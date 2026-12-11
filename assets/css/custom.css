@@ -2,8 +2,6 @@
    Fonts
    ========================================================= */
 
-@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-
 @font-face {
     font-family: "JetBrains Mono";
     src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
@@ -34,8 +32,11 @@
         "Segoe UI",
         sans-serif;
 
+    /* JetBrains Mono 에는 한글 글리프가 없어 Pretendard 로 폴백 */
     --font-mono:
         "JetBrains Mono",
+        "Pretendard Variable",
+        Pretendard,
         monospace;
 
     /* 가운데 글 영역 */
@@ -842,10 +843,12 @@ h6:hover .heading-anchor,
 .code-tools {
     position: absolute;
     top: 0.5rem;
+    left: 0.75rem;
     right: 0.75rem;
 
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.5rem;
 
     font-family: var(--font-mono);
@@ -854,18 +857,14 @@ h6:hover .heading-anchor,
 }
 
 .code-lang {
-    padding: 0 0.5rem;
-
-    border: 1px solid var(--base03);
-    border-radius: 0.25rem;
-    background: var(--base02);
-    color: var(--base0C);
-
+    color: var(--off-fg);
     pointer-events: none;
 }
 
 .code-copy {
-    padding: 0 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.4rem;
 
     border: 1px solid var(--base03);
     border-radius: 0.25rem;
@@ -883,7 +882,8 @@ h6:hover .heading-anchor,
     opacity: 1;
 }
 
-.code-copy:hover {
+.code-copy:hover,
+.code-copy.is-done {
     border-color: var(--logo);
     color: var(--logo);
 }
@@ -899,4 +899,167 @@ h6:hover .heading-anchor,
 .page__right-sidebar .toc a.active {
     color: var(--logo);
     font-weight: 600;
+}
+
+
+/* =========================================================
+   Post list: 요약 / 태그 / 필터 / 검색
+   ========================================================= */
+
+.post-item__desc {
+    margin: 0.35rem 0 0 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--off-fg);
+}
+
+.post-item__meta .tag {
+    color: var(--off-fg);
+}
+
+.term-kind {
+    color: var(--off-fg);
+    font-weight: 400;
+}
+
+.post-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0 0 1rem 0;
+}
+
+.post-filter__search {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--inner-bg);
+    border-radius: 0.3rem;
+    background: var(--inner-bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.92rem;
+}
+
+.post-filter__search::placeholder {
+    color: var(--off-fg);
+}
+
+.post-filter__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.post-filter__label {
+    min-width: 5.2rem;
+    color: var(--off-fg);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--inner-bg);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--fg);
+}
+
+.chip:hover,
+.chip.active {
+    border-color: var(--logo);
+    color: var(--logo);
+}
+
+.chip__n {
+    color: var(--off-fg);
+    font-size: 0.75rem;
+}
+
+.post-empty {
+    color: var(--off-fg);
+}
+
+.post-item[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   Reading: 진행률 / 맨 위로
+   ========================================================= */
+
+.read-progress {
+    position: fixed;
+    top: 0;
+    /* html 의 scrollbar-gutter: both-edges 로 fixed 박스가 왼쪽 거터만큼 안쪽에서 시작함.
+       거터 폭은 CSS 로 알 수 없어 post-ui.js 가 --sb-gutter 로 넣어줌 */
+    left: calc(-1 * var(--sb-gutter, 0px));
+    right: 0;
+    height: 3px;
+    z-index: 50;
+    background: var(--logo);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+.to-top {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   Accessibility
+   ========================================================= */
+
+:focus-visible {
+    outline: 2px solid var(--logo);
+    outline-offset: 2px;
+}
+
+.post-filter__search:focus-visible {
+    outline-offset: 0;
+}
+
+.aside__social-links {
+    display: flex;
+    gap: 0.9rem;
+    list-style: none;
+}
+
+.aside__social-links .icon {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media print {
+
+    .page__left-sidebar,
+    .page__right-sidebar,
+    .page__header,
+    .post-nav,
+    .read-progress,
+    .code-tools {
+        display: none !important;
+    }
 }

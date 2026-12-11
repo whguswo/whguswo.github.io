@@ -1,6 +1,10 @@
 {{/* 대표 글(.) + 번역 쌍을 한 항목으로. 선호 언어는 JS가 고르고, JS 없으면 대표 글 */}}
 {{- $variants := (slice .) | append (partial "post-pair.html" .) -}}
-<article class="post-item" data-langs="{{ range $i, $v := $variants }}{{ if $i }},{{ end }}{{ partial "post-lang.html" $v }}{{ end }}">
+{{- $search := slice .Title (.Params.description | default "") -}}
+{{- range .GetTerms "categories" }}{{ $search = $search | append .LinkTitle }}{{ end -}}
+{{- range .GetTerms "tags" }}{{ $search = $search | append .LinkTitle }}{{ end -}}
+{{- range partial "post-pair.html" . }}{{ $search = $search | append .Title }}{{ end -}}
+<article class="post-item" data-langs="{{ range $i, $v := $variants }}{{ if $i }},{{ end }}{{ partial "post-lang.html" $v }}{{ end }}" data-search="{{ delimit $search " " | lower }}">
     <header class="post-item__header">
         {{- range $i, $v := $variants }}
         <a class="post-item__title" href="{{ $v.Permalink }}" lang="{{ partial "post-lang.html" $v }}" data-l="{{ partial "post-lang.html" $v }}"{{ if $i }} hidden{{ end }}>{{ $v.Title | markdownify }}</a>
@@ -9,11 +13,17 @@
         <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01.02" }}</time>
         {{ end }}
     </header>
+    {{- with .Params.description }}
+    <p class="post-item__desc">{{ . }}</p>
+    {{- end }}
     <p class="post-item__meta">
-        {{- range $variants }}{{ $l := partial "post-lang.html" . }}<a class="lang-badge" href="{{ .RelPermalink }}" data-badge="{{ $l }}" hreflang="{{ $l }}">{{ upper $l }}</a>{{ end }}
-        <span>{{ .ReadingTime }} min read</span>
-        {{ range first 1 (.GetTerms "categories") }}
+        {{- range $variants }}{{ $l := partial "post-lang.html" . }}<a class="lang-badge{{ if eq (len $variants) 1 }} active{{ end }}" href="{{ .RelPermalink }}" data-badge="{{ $l }}" hreflang="{{ $l }}">{{ upper $l }}</a>{{ end }}
+        <span>{{ partial "read-time.html" . }}</span>
+        {{ range .GetTerms "categories" }}
         <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{ end }}
+        {{ range .GetTerms "tags" }}
+        <a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
         {{ end }}
     </p>
 </article>
