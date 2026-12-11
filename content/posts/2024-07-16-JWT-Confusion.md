@@ -6,6 +6,7 @@ toc = true
 categories = ["Payload"]
 tags = ["JWT"]
 post_lang = "en"
+description = "JWT algorithm confusion (RS256 to HS256): recover the public key and forge tokens."
 +++
 
 ## Refer

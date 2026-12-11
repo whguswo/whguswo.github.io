@@ -5,6 +5,7 @@ toc = true
 categories = ["Payload"]
 tags = ["MongoDB", "Race Condition"]
 post_lang = "en"
+description = "Race condition payload that abuses a MongoDB $where lock to widen the attack window."
 +++
 
 ## Information 

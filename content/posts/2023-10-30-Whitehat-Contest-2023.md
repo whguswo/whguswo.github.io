@@ -4,7 +4,9 @@ date = 2023-10-30T00:00:00+09:00
 toc = true
 categories = ["CTF"]
 tags = ["Web"]
+featured = true
 post_lang = "en"
+description = "Whitehat Contest 2023 3rd place. Race condition and JSON injection write-up for web/atten-dance."
 +++
 
 ## Information 

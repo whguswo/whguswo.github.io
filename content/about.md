@@ -17,17 +17,19 @@ Web Dev & Hacking
 - 2022 - 2024 Trust (KDMHS)
 - 2024 - 2025 DeadSec
 
+## Security Research
+
+- [CVE-2026-148718](https://www.cve.org/CVERecord?id=CVE-2026-148718) – plist (DoS)
+- [CVE-2026-146590](https://www.cve.org/CVERecord?id=CVE-2026-146590) – edge.js (XSS)
+
 ## Achievement
 
-**Hacking**
 - 2nd, WACON 2022
 - Finalist, CCE 2023
 - Finalist, WACON 2023
 - 3rd, WhiteHat Contest 2023
 - 13th, SECCON CTF 13 Quals (Team: Odin)
 - 3rd, LINE CTF 2025 Quals (Team: Odin)
-
-**Dev**
 - Finalist, Junction Asia 2023
 
 ## Authored CTF

@@ -4,7 +4,9 @@ date = 2024-07-29T00:00:00+09:00
 toc = true
 categories = ["CTF"]
 tags = ["Web"]
+featured = true
 post_lang = "en"
+description = "Author's review and write-up of the web challenge Colorful Board from DeadSec CTF 2024."
 +++
 
 ## Information 
